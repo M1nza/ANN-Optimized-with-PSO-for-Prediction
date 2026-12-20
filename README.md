@@ -1,22 +1,27 @@
-# ANN-Optimized-with-PSO-for-Prediction
-Neural network optimization using Particle Swarm Optimization (PSO) for predictive modeling, evaluating multiple architectures and optimization strategies to improve regression accuracy on real-world data.
+# Neural Network Optimisation with Particle Swarm Optimisation
 
-# Overview
-This project explores the use of Particle Swarm Optimization (PSO), a bio-inspired optimization algorithm, to improve the performance of neural networks for predictive modeling. The study focuses on optimizing neural network parameters and evaluating different architectures to enhance regression accuracy on real-world data.
+A NumPy implementation of a feed-forward neural network whose weights and biases are fitted by particle swarm optimisation (PSO). The regression task predicts concrete compressive strength from eight input features.
 
-Traditional gradient-based optimization methods can sometimes struggle with local minima or inefficient parameter tuning. PSO provides an alternative approach by simulating swarm intelligence, allowing the model to search the parameter space more effectively.
+```mermaid
+flowchart LR
+    A["Concrete data"] --> B["Scale and split"]
+    B --> C["Encode network parameters as a particle"]
+    C --> D["Evaluate training MSE"]
+    D --> E["Update swarm using personal and neighbourhood bests"]
+    E --> C
+    E --> F["Evaluate selected parameters on test split"]
+```
 
-The results demonstrate how bio-inspired optimization techniques can improve neural network training and predictive performance.
+## What the experiments vary
 
-# Methodology
-Data Preparation
-The dataset was preprocessed through cleaning, normalization, and splitting into training and testing sets.
+[F21BC_Group22.ipynb](F21BC_Group22.ipynb) implements the forward pass, swarm updates and training loop. It compares layer sizes, activation functions, boundary handling and PSO coefficients. The allocation experiment trades particle count against iteration count under a fixed budget. The default notebook split is 70% training and 30% test.
 
-Neural Network Model
-A feedforward neural network was implemented for regression tasks, with experiments conducted across different architectures.
+Open the notebook with Jupyter, NumPy, pandas, Matplotlib and scikit-learn installed. Run from the repository root so `concrete_data.csv` resolves. The interactive entry point offers a single training run and a longer multi-run experiment. The committed pickle is a historical output and is unnecessary for reading the notebook results.
 
-Particle Swarm Optimization (PSO)
-PSO was applied to optimize neural network parameters by iteratively updating candidate solutions based on swarm intelligence principles.
+## Historical results
 
-Model Evaluation
-Model performance was evaluated using regression metrics including MSE, RMSE, MAE, and R² score to assess predictive accuracy.
+The saved output of one selected configuration reports **test R² 0.738**, **MAE 6.69 MPa** and **RMSE 8.41 MPa**. One multi-run architecture comparison reports mean R² of **0.600**, **0.599** and **0.562** for its small, medium and large networks respectively, rounded to three decimals.
+
+The notebook does not establish a performance advantage over a gradient-based baseline. Several experiments reuse the same test split, and preprocessing fits the scaler before splitting. Treat the saved scores as exploratory comparisons and use a separate untouched evaluation set for future comparisons.
+
+*The notebook retains the original Heriot-Watt University group-project identifier.*
